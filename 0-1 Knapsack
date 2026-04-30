@@ -1,0 +1,25 @@
+class Solution {
+public:
+    int helper(int W, vector<int> &val, vector<int> &wt, int i, vector<vector<int>> &dp) {
+  
+        if (i == val.size() || W == 0) return 0;
+
+
+        if (dp[i][W] != -1) return dp[i][W];
+
+        if (wt[i] > W) {
+            return dp[i][W] = helper(W, val, wt, i + 1, dp);
+        }
+
+        int include = val[i] + helper(W - wt[i], val, wt, i + 1, dp);
+        int exclude = helper(W, val, wt, i + 1, dp);
+
+        return dp[i][W] = max(include, exclude);
+    }
+
+    int knapsack(int W, vector<int> &val, vector<int> &wt) {
+        int n = val.size();
+        vector<vector<int>> dp(n, vector<int>(W + 1, -1));
+        return helper(W, val, wt, 0, dp);
+    }
+};
